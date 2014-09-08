@@ -1,1 +1,1 @@
-![](/Users/spdomin/Desktop/naluV1.0.png)images
+![](/Users/spdomin/Desktop/naluV1.0.png)
