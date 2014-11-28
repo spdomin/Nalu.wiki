@@ -134,20 +134,31 @@ Build
 #### Trilinos
 Trilinos is provided by the [Trilinos](http://www.trilinos.org) project.
 
-Clone the latest version of Trilinos:
+Clone the latest version of Trilinos within `/usr/local/packages`:
 
+	cd /usr/local/packages 
 	git clone https://software.sandia.gov/trilinos/repositories/publicTrilinos
 	
-Create new folder in Trilinos called BUILD and use the [do-configTrilinos](https://github.com/spdomin/Nalu/blob/master/build/do-configTrilinos) file located under the Nalu/build github repository
+Create new folder in Trilinos called build,
+	
+	cd /usr/local/packages/publicTrilinos
+	mkdir build
+	
+Place into `/build` the [do-configTrilinos](https://github.com/spdomin/Nalu/blob/master/build/do-configTrilinos) file located under the Nalu/build github repository.
+
+	cp /myPathToNalu.git/build/do-configTrilinos ./
+	
+Now edit the do-configTrilinos to modify the defined paths as follows:
+
+	mpi_base_dir=/usr/local/Cellar/open-mpi/1.8.3
+	nalu_build_dir=/usr/local/packages
+	
+Next, note that some packages, i.e., boost and superLu were provided by HomeBrew. As such, make sure that boost_dir and super_lu point to `/usr/local/Cellar`
 
 Build
-	
-	mkdir /usr/local/packages/publicTrilinos/build
-	
-Put the latest version of do-configTrilinos in /myPath/packages/Nalu/build
 
-	cd build
-	do-configTrilinos
+	cd /usr/local/packages/publicTrilinos/build
+	./do-configTrilinos
 	make 
 	make install
 
@@ -159,11 +170,12 @@ Clone Nalu,
 
 	git clone https://github.com/spdomin/Nalu.git
 	
-Obtain [CMakeLists.txt](https://github.com/spdomin/Nalu/blob/master/build/CMakeLists.txt) which is located under the Nalu/build github repository.
+In `Nalu/build`, you will find the [CMakeLists.txt](https://github.com/spdomin/Nalu/blob/master/build/CMakeLists.txt) and
+[do-configNalu](https://github.com/spdomin/Nalu/blob/master/build/do-configNalu).
 
-Change directories to /build 
+Edit the paths at the top of the files replacing the root directories with `/user/local/packages/install`
 
-Using [do-configNalu](https://github.com/spdomin/Nalu/blob/master/build/do-configNalu), which is again located under Nalu/build, run the commands: 
+within the `Nalu/build`, execute the following commands
 
 	do-configNalu
 	make 
