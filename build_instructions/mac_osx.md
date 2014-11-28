@@ -170,14 +170,16 @@ No doubt, you already have cloned Nalu. If not, execute the following command in
 
 	git clone https://github.com/spdomin/Nalu.git
 	
-In `Nalu/build`, you will find the [CMakeLists.txt](https://github.com/spdomin/Nalu/blob/master/build/CMakeLists.txt) and
+In `Nalu/build`, you will find the [CMakeLists.txt](https://github.com/spdomin/Nalu/blob/master/CMakeLists.txt) and
 [do-configNalu](https://github.com/spdomin/Nalu/blob/master/build/do-configNalu).
 
 Copy the do-configNalu to a new, non-tracked file,
 
 	cp do-configNalu do-configNaluNonTracked
 	
-Edit the paths at the top of the files replacing the root directories with `/usr/local/packages/install`
+Edit the paths at the top of the files by defining the `nalu_build_dir variable` as:
+	
+	nalu_build_dir=/usr/local/packages
 
 within `Nalu/build`, execute the following commands
 
