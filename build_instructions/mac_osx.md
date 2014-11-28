@@ -116,22 +116,20 @@ Build
 netcdf is provided on [github](https://github.com/Unidata/netcdf-c/releases)
  
 Scroll down until you see "NetCDF-C 4.3.1.1 (Bugfix Release)" or similar
-Click on the "Source (tar.gz)" button to download and then move the tar file to:
+Click on the "Source (tar.gz)" button to download and then move the tar file to: `/usr/local/packages`
 
-	/usr/local/packages
-	cd /myPath/packages
+	cd /usr/local/packages
 	tar -xvf netcdf-c-4.3.1.1.tar
 
 This process will create `/usr/local/packages/netcdf-c-4.3.1.1`
 
 Build
 
-	cd $HOME/usr/local/packages/netcdf-c-4.3.1.1
-	./configure --prefix=$HOME/install CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I$HOME/install/include -O3" LDFLAGS=-L$HOME/install/lib --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen
+	cd /usr/local/packages/netcdf-c-4.3.1.1
+	./configure --prefix=/usr/local/packages/install CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I/usr/local/packages/install/include -O3" LDFLAGS="-L/usr/local/packages/install/lib" --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen
 	make
 	make install
 	make check
-
 
 #### Trilinos
 Trilinos is provided by the [Trilinos](http://www.trilinos.org) project.
@@ -144,7 +142,7 @@ Create new folder in Trilinos called BUILD and use the [do-configTrilinos](https
 
 Build
 	
-	mkdir /myPath/packages/publicTrilinos/build
+	mkdir /usr/local/packages/publicTrilinos/build
 	
 Put the latest version of do-configTrilinos in /myPath/packages/Nalu/build
 
