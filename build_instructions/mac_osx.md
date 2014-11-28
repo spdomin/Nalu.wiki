@@ -6,14 +6,16 @@ The Mac platform installation is managed the extensive usage of "HomeBrew". This
 
 Download and Install [Homebrew](https://github.com/Homebrew/homebrew/wiki/Installation) on your local home terminal:
 
-Now you can install homebrew
+Now you can install homebrew; "brew doctor" will be the first line comamnd required.
 
 	ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 	brew doctor
-	brew install openmpi
 	
 ###Packages to be obtained from homebrew 
 
+#####OpenMpi
+	brew install openmpi
+	
 ####Cmake	
 	brew search cmake  //cmake is there and will pop up on the next line
 	brew install cmake
