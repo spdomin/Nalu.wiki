@@ -44,12 +44,16 @@ How to specify install location and compilers with `configure` and `cmake`
   
 When building packages that use configure, do a
   
-	./configure PREFIX=/myPath/install CC=mpicc CXX=mpicxx
+	./configure PREFIX=/usr/local/pachages/install CC=mpicc CXX=mpicxx
 
 When building packages that use cmake, do a `mkdir build; cd build` then
 
 	cmake -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_CC_COMPILER=mpicc -DCMAKE_INSTALL_PREFIX:PATH=/myPath/install ..`
 
+For all non-HomeBrew packages, myPath above will be /usr/local/packages
+
+	mkdir /usr/local/packages
+	mkdir /usr/local/packages/install
 
 ####yaml-cpp, 0.3.0
 
@@ -57,20 +61,20 @@ Yaml is provided by [code.google.com](https://code.google.com/p/yaml-cpp/downloa
 
 Follow the yaml installation directions. This process will put the created files in /user/local/include/yaml-cpp. Below are some high level points:
 
+	mkdir /usr/local/packages
 	cd packages/
 	curl -o yaml-cpp-0.3.0.tar.gz https://yaml-cpp.googlecode.com/files/yaml-cpp-0.3.0.tar.gz 
 	tar -zxvf yaml-cpp-0.3.0.tar.gz 
 	mv yaml-cpp yaml-cpp-0.3.0
 
-This will create /myPath/packages/yaml-cpp-0.3.0
+This series of commands will create `/usr/local/packages/yaml-cpp-0.3.0`
 
-Next,
+Next, build yaml-cpp
 
-	Build yaml-cpp
-	cd /Users/nalu/packages/yaml-cpp-0.3.0
+	cd /usr/local/packages/yaml-cpp-0.3.0
 	mkdir build
 	cd build
-	cmake -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_CC_COMPILER=mpicc -DCMAKE_INSTALL_PREFIX:PATH=/myPath/install ..
+	cmake -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_CC_COMPILER=mpicc -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/packages/install ..
 	make
 	make install
 
@@ -78,15 +82,14 @@ Next,
 
 zlib is provided by the [zlib](http://www.zlib.net) project.
 	
-	cd /Users/nalu/packages/
-	curl -o http://zlib.net/zlib-1.2.8.tar.gz http://zlib.net/zlib-1.2.8.tar.gz
+	cd /usr/local/packages/
 	curl -o zlib-1.2.8.tar.gz http://zlib.net/zlib-1.2.8.tar.gz
 	tar -zxvf zlib-1.2.8.tar.gz 
 
 Build zlib
 
-	cd /myPath/packages/zlib-1.2.8
-	CC=gcc CXX=g++ CFLAGS=-O3 CXXFLAGS=-O3 ./configure --archs="-arch x86_64" --prefix=/myPath/install/
+	cd /usr/local/packages/zlib-1.2.8
+	CC=gcc CXX=g++ CFLAGS=-O3 CXXFLAGS=-O3 ./configure --archs="-arch x86_64" --prefix=/usr/local/packages/install/
 	make
 	make install
 
@@ -94,15 +97,16 @@ Build zlib
 
 hdf5 1.8.12 is provided by the [HDF](http://www.hdfgroup.org/downloads/index.html) group
 
-	cd /myPath/packages/
+	cd /usr/local/packages/
 	curl -o hdf5-1.8.12.tar.gz http://www.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8.12/src/hdf5-1.8.12.tar.gz
-	untar -f hdf5-1.8.12.tar.gz 
-	Creates /myPath/packages/hdf5-1.8.12
+	tar -zxvf hdf5-1.8.12.tar.gz 
+	
+This series of commands will create `/usr/local/packages/hdf5-1.8.12`
 
 Build
 
-	cd /myPath/packages/hdf5-1.8.12
-	./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --with-zlib=/myPath/install --prefix=$HOME/install
+	cd /usr/local/packages/hdf5-1.8.12
+	./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --with-zlib=/usr/local/packages/install --prefix=/usr/local/packages/install
 	make
 	make install
 	make check
@@ -114,15 +118,15 @@ netcdf is provided on [github](https://github.com/Unidata/netcdf-c/releases)
 Scroll down until you see "NetCDF-C 4.3.1.1 (Bugfix Release)" or similar
 Click on the "Source (tar.gz)" button to download and then move the tar file to:
 
-	/myPath/packages
+	/usr/local/packages
 	cd /myPath/packages
 	tar -xvf netcdf-c-4.3.1.1.tar
 
-This process will create /myPath/packages/netcdf-c-4.3.1.1
+This process will create `/usr/local/packages/netcdf-c-4.3.1.1`
 
 Build
 
-	cd $HOME/myPath/packages/netcdf-c-4.3.1.1
+	cd $HOME/usr/local/packages/netcdf-c-4.3.1.1
 	./configure --prefix=$HOME/install CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I$HOME/install/include -O3" LDFLAGS=-L$HOME/install/lib --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen
 	make
 	make install
