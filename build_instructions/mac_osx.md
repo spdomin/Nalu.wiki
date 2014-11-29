@@ -183,6 +183,9 @@ Edit the paths at the top of the files by defining the `nalu_build_dir variable`
 
 within `Nalu/build`, execute the following commands
 
-	do-configNalu
+	./do-configNalu
 	make 
-	make install
+
+This process will create `naluX` within the `Nalu/build` location.
+
+Other useful tools from, e.g., seacas, are under `/usr/local/packages/install/trilinos/bin`
