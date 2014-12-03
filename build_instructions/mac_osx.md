@@ -183,7 +183,7 @@ Edit the paths at the top of the files by defining the `nalu_build_dir variable`
 
 within `Nalu/build`, execute the following commands
 
-	./do-configNalu
+	./do-configNaluNonTracked
 	make 
 
 This process will create `naluX` within the `Nalu/build` location.
