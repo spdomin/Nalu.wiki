@@ -189,3 +189,9 @@ within `Nalu/build`, execute the following commands
 This process will create `naluX` within the `Nalu/build` location.
 
 Other useful tools from, e.g., seacas, are under `/usr/local/packages/install/trilinos/bin`
+
+#### Testing
+
+After the `naluX` executable is created, please proceed with regression testing to ensure a proper build.
+
+Instructions for the regression testing can be found under the [NaluRtest](https://github.com/spdomin/NaluRtest) directory.
