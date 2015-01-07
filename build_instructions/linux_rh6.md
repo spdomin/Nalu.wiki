@@ -1,0 +1,237 @@
+## Linux RH6
+
+The Linux platform installation instructions follow. Compilers and MPI are expected to be already installed. If they are not, please follow the open-mpi build instructions. Below, we are using openmpi-1.6.4 and gcc-4.7.2
+
+### Setup
+
+	mkdir <your_base_dir>
+
+	cd <your_base_dir>
+
+	export nalu_build_dir=$PWD
+	mkdir $nalu_build_dir/packages
+	mkdir $nalu_build_dir/install
+	mkdir $nalu_build_dir/install/lib
+	export LD_LIBRARY_PATH=/YOUR_PATH_TO_MPI/1.6.4-gcc-4.7.2-RHEL6/lib:$LD_LIBRARY_PATH
+	export LD_LIBRARY_PATH=/YOUR_PATH_TO_GCC/gcc/4.7.2-RHEL6/lib64:$LD_LIBRARY_PATH
+	PATH=/sierra/sntools/SDK/mpi/openmpi/1.6.4-gcc-4.7.2-RHEL6/bin:$PATH
+	PATH=$nalu_build_dir/install/bin:$PATH
+	PATH=$nalu_build_dir/install/trilinos/bin:$PATH
+	
+	
+#### SuperLU, Version 2.9.2
+
+SuperLU is provided by [superlu](http://crd-legacy.lbl.gov/~xiaoye/SuperLU/)
+
+	cd $nalu_build_dir/packages
+	`curl -o superlu_4.3.tar.gz http://crd-legacy.lbl.gov/~xiaoye/SuperLU/superlu_4.3.tar.gz`
+	tar -xvf superlu_4.3.tar.gz
+
+Build
+
+	cd $nalu_build_dir/packagesSuperLU_4.3
+	cp MAKE_INC/make.linux make.inc
+	
+To find out what the correct platform extension PLAT is:
+	
+	uname -m
+
+Edit make.inc as shown below. Note we use the blas libraries found in /usr/lib64/
+
+	mkdir $nalu_build_dir/install/SuperLU_4.3
+	mkdir $nalu_build_dir/install/SuperLU_4.3/lib
+	mkdir $nalu_build_dir/install/SuperLU_4.3/include
+	
+	cd $nalu_build_dir/packages/SuperLU_4.3
+	make
+	cp SRC/*.h $nalu_build_dir/install/SuperLU_4.3/include
+	Cmake (Version >= 2.8.8)
+
+We will use the source listed under: "Unix/Linux Source(has\n line feeds)":
+
+	cd $nalu_build_dir/packages
+	curl -o cmake-3.1.0-rc2.tar.gz http://www.cmake.org/files/v3.1/cmake-3.1.0-rc2.tar.gz
+	tar -xvf cmake-3.1.0-rc2.tar.gz
+	
+Build
+
+We assume the configure command will find the needed compilers
+
+	cd $nalu_build_dir/packages/cmake-3.1.0-rc2
+	./configure --prefix=$nalu_build_dir/install
+	gmake
+	gmake install
+
+#### libxml2, Version 2.9.2
+
+libxml2 is found [here](​http://www.xmlsoft.org/sources/)
+
+	cd $nalu_build_dir/packages
+	curl -o libxml2-2.9.2.tar.gz http://www.xmlsoft.org/sources/libxml2-2.9.2.tar.gz
+	tar -xvf libxml2-2.9.2.tar.gz
+
+Build
+
+	cd $nalu_build_dir/packages/libxml2-2.9.2
+	./configure --prefix=$nalu_build_dir/install CC=mpicc CXX=mpicxx 
+	make
+	make -k install
+
+Note: The -k is used as the python install will fail if the python library is write protected. The python install is not needed. the config is failing as written above...
+
+#### boost, Version 1.55.0
+
+boost is found [here](​http://www.boost.org/users/history/version_1_55_0.html)
+
+	cd $nalu_build_dir/packages
+	curl -o boost_1_55_0.tar.gz http://iweb.dl.sourceforge.net/project/boost/boost/1.55.0/boost_1_55_0.tar.gz
+	tar -zxvf boost_1_55_0.tar.gz
+
+Build
+
+	cd $nalu_build_dir/packages/boost_1_55_0
+
+Note: There must be a space before the semicolon at the end of the "using mpi" line in the user-config.jam file
+
+	echo "using mpi : `which mpicxx` ;" >> ./tools/build/v2/user-config.jam ./bootstrap.sh --prefix=$nalu_build_dir/install --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception 
+	./b2 -j 4 2>&1 | tee boost_build_one
+	./b2 -j 4 install 2>&1 | tee boost_build_intall
+
+#### yaml-cpp, Version 0.3.0
+
+Yaml is provided by [code.google.com](https://code.google.com/p/yaml-cpp/downloads/detail?name=yaml-cpp-0.3.0.tar.gz&can=2&q=)
+
+	cd $nalu_bild_dir/packages
+	curl -o yaml-cpp-0.3.0.tar.gz !https://yaml-cpp.googlecode.com/files/yaml-cpp-0.3.0.tar.gz
+	tar -zxvf yaml-cpp-0.3.0.tar.gz
+	mv yaml-cpp yaml-cpp-0.3.0
+
+Build yaml-cpp
+
+	cd $nalu_bild_dir/packages/yaml-cpp-0.3.0
+	mkdir build
+	cd build
+	cmake -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_CC_COMPILER=mpicc -DCMAKE_INSTALL_PREFIX=$nalu_build_dir/install ..
+	make
+	make install
+	
+	
+#### zlib, Version 1.2.8
+
+zlib is provided by [www.zlib.net] (http://www.zlib.net/)
+
+	cd $nalu_build_dir/packages
+	curl -o zlib-1.2.8.tar.gz http://zlib.net/zlib-1.2.8.tar.gz
+	tar -zxvf zlib-1.2.8.tar.gz
+
+Build zlib
+
+	cd $nalu_build_dir/zlib-1.2.8
+	CC=gcc CXX=g++ CFLAGS=-O3 CXXFLAGS=-O3 ./configure --prefix=$nalu_build_dir/install/
+	make
+	make install
+
+#### hdf5, Version 1.8.12
+
+hdf5 1.8.12 is provided by the [HDF](http://www.hdfgroup.org/downloads/index.html) group
+
+	cd $nalu_build_dir/packages/
+	curl -o hdf5-1.8.12.tar.gz http://www.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8.12/src/hdf5-1.8.12.tar.gz
+	tar -zxvf hdf5-1.8.12.tar.gz
+
+Build
+
+	cd $nalu_build_dir/packages/hdf5-1.8.12
+	./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --with-zlib=$nalu_build_dir/install --prefix=$nalu_build_dir/install
+	make
+	make install
+	make check
+	
+#### netcdf, Version 4.3.1
+
+netcdf is provided on [github](https://github.com/Unidata/netcdf-c/releases)
+
+Scroll down until you see "NetCDF-C 4.3.1.1 (Bugfix Release)" or similar Click on the "Source (tar.gz)" button to download and then move the tar file to:
+
+	cd $nalu_build_dir/packages/
+	curl -o netcdf-c-4.3.1.1.tar.gz https://codeload.github.com/Unidata/netcdf-c/tar.gz/v4.3.1.1
+	tar -zxvf netcdf-c-4.3.1.1.tar.gz
+
+Build
+
+	cd $nalu_build_dir/packages/netcdf-c-4.3.1.1
+	./configure --prefix=$nalu_build_dir/install CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I$nalu_build_dir/install/include -O3" LDFLAGS=-L$nalu_build_dir/install/lib --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen
+	make -j 4 
+	make install
+	make check
+
+#### Trilinos, head
+
+Trilinos is provided by the [Trilinos](http://www.trilinos.org) project.
+
+Clone the latest version of Trilinos within `/usr/local/packages`:
+
+	cd $nalu_build_dir/packages/
+	git clone https://software.sandia.gov/trilinos/repositories/publicTrilinos
+
+Build
+
+Create new folder in publicTrilinos called build
+
+	cd $nalu_build_dir/packages/publicTrilinos
+	mkdir build
+
+Place into build the script do-configTrilinos.
+
+do-configTrilinos will be used to run cmake to build trilinos correctly for Nalu. It can be found on the Nalu GitHub site ​here or copied form $nalu_build_dir/packages/Nalu/build, which is created in the Nalu build step documented below. For example:
+
+Pull latest version of do-configTrilinos from Nalu's GitHub site:
+
+	curl -o $nalu_build_dir/packages/publicTrilinos/build/do-configTrilinos https://raw.githubusercontent.com/spdomin/Nalu/master/build/do-configTrilinos
+
+or if you create the Nalu directory as directed below
+
+Copy do-configTrilinos from local copy of Nalu's git repository:
+
+	cp $nalu_build_dir/packages/Nalu/build/do-configTrilinos $nalu_build_dir/packages/publicTrilinos/build
+
+Now edit do-configTrilinos to modify the paths so they point to $nalu_build_dir/install.
+
+	cd $nalu_build_dir/packages/publicTrilinos/build
+	chmod +x do-configTrilinos
+
+edit do-configTrilinos
+
+	./do-configTrilinos
+	make
+	make install
+
+#### Nalu, the guest of honor
+
+Nalu is provided by [github](https://github.com/spdomin/Nalu)
+
+No doubt, you already have cloned Nalu. If not, execute the following command in the location that you want Nalu:
+
+	git clone https://github.com/spdomin/Nalu.git
+	
+In `Nalu/build`, you will find the [CMakeLists.txt](https://github.com/spdomin/Nalu/blob/master/CMakeLists.txt) and
+[do-configNalu](https://github.com/spdomin/Nalu/blob/master/build/do-configNalu).
+
+Copy the do-configNalu to a new, non-tracked file,
+
+	cp do-configNalu do-configNaluNonTracked
+	
+Edit the paths at the top of the files by defining the `nalu_build_dir variable`. Within `Nalu/build`, execute the following commands
+
+	./do-configNaluNonTracked
+	make 
+
+This process will create `naluX` within the `Nalu/build` location.
+
+Other useful tools from, e.g., seacas, are under `/usr/local/packages/install/trilinos/bin`
+
+#### Testing
+
+After the `naluX` executable is created, please proceed with regression testing to ensure a proper build.
+
+Instructions for the regression testing can be found under the [NaluRtest](https://github.com/spdomin/NaluRtest) directory.
