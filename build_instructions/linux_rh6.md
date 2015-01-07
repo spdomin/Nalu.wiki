@@ -24,7 +24,7 @@ The Linux platform installation instructions follow. Compilers and MPI are expec
 SuperLU is provided by [superlu](http://crd-legacy.lbl.gov/~xiaoye/SuperLU/)
 
 	cd $nalu_build_dir/packages
-	`curl -o superlu_4.3.tar.gz http://crd-legacy.lbl.gov/~xiaoye/SuperLU/superlu_4.3.tar.gz`
+	curl -o superlu_4.3.tar.gz http://crd-legacy.lbl.gov/~xiaoye/SuperLU/superlu_4.3.tar.gz`
 	tar -xvf superlu_4.3.tar.gz
 
 Build
