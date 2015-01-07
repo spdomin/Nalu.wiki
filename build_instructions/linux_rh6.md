@@ -19,12 +19,28 @@ The Linux platform installation instructions follow. Compilers and MPI are expec
 	PATH=$nalu_build_dir/install/trilinos/bin:$PATH
 	
 	
+#### Cmake, Version 3.1.0
+Cmake is provided by [cmake team](http://www.cmake.org/download/)
+	
+	cd $nalu_build_dir/packages
+	curl -o cmake-3.1.0-rc2.tar.gz http://www.cmake.org/files/v3.1/cmake-3.1.0-rc2.tar.gz
+	tar -xvf cmake-3.1.0-rc2.tar.gz
+
+Build
+
+We assume the configure command will find the needed compilers
+
+	cd $nalu_build_dir/packages/cmake-3.1.0-rc2
+	./configure --prefix=$nalu_build_dir/install
+	gmake
+	gmake install
+
 #### SuperLU, Version 2.9.2
 
 SuperLU is provided by [superlu](http://crd-legacy.lbl.gov/~xiaoye/SuperLU/)
 
 	cd $nalu_build_dir/packages
-	curl -o superlu_4.3.tar.gz http://crd-legacy.lbl.gov/~xiaoye/SuperLU/superlu_4.3.tar.gz`
+	curl -o superlu_4.3.tar.gz http://crd-legacy.lbl.gov/~xiaoye/SuperLU/superlu_4.3.tar.gz
 	tar -xvf superlu_4.3.tar.gz
 
 Build
@@ -36,7 +52,15 @@ To find out what the correct platform extension PLAT is:
 	
 	uname -m
 
-Edit make.inc as shown below. Note we use the blas libraries found in /usr/lib64/
+Edit make.inc as shown below (diffs shown from baselien).
+
+	PLAT = _x86_64
+	SuperLUroot   = /your_path/install/SuperLU_4.3 i.e., $nalu_build_dir/install/SuperLU_4.3
+	BLASLIB       = -L/usr/lib64 -lblas
+	CC           = mpicc
+	FORTRAN            = mpif77
+
+Now, make some new directories:
 
 	mkdir $nalu_build_dir/install/SuperLU_4.3
 	mkdir $nalu_build_dir/install/SuperLU_4.3/lib
@@ -45,7 +69,6 @@ Edit make.inc as shown below. Note we use the blas libraries found in /usr/lib64
 	cd $nalu_build_dir/packages/SuperLU_4.3
 	make
 	cp SRC/*.h $nalu_build_dir/install/SuperLU_4.3/include
-	Cmake (Version >= 2.8.8)
 
 We will use the source listed under: "Unix/Linux Source(has\n line feeds)":
 
