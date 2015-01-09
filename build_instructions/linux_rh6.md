@@ -4,6 +4,8 @@ The Linux platform installation instructions follow. Compilers and MPI are expec
 
 ### Setup
 
+Prepare the TPL build process by defining some code locations, e.g., gitHubWork/scratch_build) and set some paths. One might choose to keep a "nalu_module_4.7.2" file.
+
 	mkdir <your_base_dir>
 
 	cd <your_base_dir>
@@ -96,11 +98,11 @@ libxml2 is found [here](​http://www.xmlsoft.org/sources/)
 Build
 
 	cd $nalu_build_dir/packages/libxml2-2.9.2
-	./configure --prefix=$nalu_build_dir/install CC=mpicc CXX=mpicxx 
+	CC=mpicc CXX=mpicxx ./configure --prefix=$nalu_build_dir/install
 	make
 	make -k install
 
-Note: The -k is used as the python install will fail if the python library is write protected. The python install is not needed. the config is failing as written above...
+Note: The -k is used as the python install will fail if the python library is write protected. The python install is not needed. Simply make sure that the library has been created.
 
 #### boost, Version 1.55.0
 
@@ -162,7 +164,7 @@ hdf5 1.8.12 is provided by the [HDF](http://www.hdfgroup.org/downloads/index.htm
 	curl -o hdf5-1.8.12.tar.gz http://www.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8.12/src/hdf5-1.8.12.tar.gz
 	tar -zxvf hdf5-1.8.12.tar.gz
 
-Build
+Build (parallel enabled)
 
 	cd $nalu_build_dir/packages/hdf5-1.8.12
 	./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --with-zlib=$nalu_build_dir/install --prefix=$nalu_build_dir/install
@@ -180,7 +182,7 @@ Scroll down until you see "NetCDF-C 4.3.1.1 (Bugfix Release)" or similar Click o
 	curl -o netcdf-c-4.3.1.1.tar.gz https://codeload.github.com/Unidata/netcdf-c/tar.gz/v4.3.1.1
 	tar -zxvf netcdf-c-4.3.1.1.tar.gz
 
-Build
+Build (with parallel I/O)
 
 	cd $nalu_build_dir/packages/netcdf-c-4.3.1.1
 	./configure --prefix=$nalu_build_dir/install CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I$nalu_build_dir/install/include -O3" LDFLAGS=-L$nalu_build_dir/install/lib --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen
