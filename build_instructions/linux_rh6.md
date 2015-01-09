@@ -259,7 +259,7 @@ Edit the paths at the top of the files by defining the `nalu_build_dir variable`
 	./do-configNaluNonTracked
 	make 
 
-This process will create `naluX` within the `Nalu/build` location.
+This process will create `naluX` within the `Nalu/build` location. One may need to create a new yaml-cpp directory (and copy src/include files).
 
 Other useful tools from, e.g., seacas, are under `/usr/local/packages/install/trilinos/bin`
 
