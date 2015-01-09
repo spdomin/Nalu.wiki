@@ -233,7 +233,7 @@ Make sure all other paths to netcfd, hdf5, etc., are correct (in addition to ope
 	
 If after the make, one notes issues with hdf5 and netcdf references not found, add the following:
 
-	-DTPL_NETCDF_LIBRARIES:PATH="${netcdf_install_dir}/lib/libnetcfd.a;${hdf_install_dir}/lib/libhdf5_hl.a;${hdf_install_dir}/lib/libhdf5.a;${z_install_dir}/lib/libz.a"\
+	-DTPL_Netcdf_LIBRARIES:PATH="${netcdf_install_dir}/lib/libnetcfd.a;${hdf_install_dir}/lib/libhdf5_hl.a;${hdf_install_dir}/lib/libhdf5.a;${z_install_dir}/lib/libz.a"\
 	
 just below the netcdf option within the Seacas do-config sections:
 
