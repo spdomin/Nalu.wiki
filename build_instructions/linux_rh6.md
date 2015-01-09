@@ -4,7 +4,7 @@ The Linux platform installation instructions follow. Compilers and MPI are expec
 
 ### Setup
 
-Prepare the TPL build process by defining some code locations, e.g., gitHubWork/scratch_build) and set some paths. One might choose to keep a "nalu_module_4.7.2" file.
+Prepare the TPL build process by defining some code locations, e.g., `gitHubWork/scratch_build`) and set some paths. One might choose to keep a `nalu_module_4.7.2` file.
 
 	mkdir <your_base_dir>
 
@@ -199,6 +199,8 @@ Clone the latest version of Trilinos within `/usr/local/packages`:
 	cd $nalu_build_dir/packages/
 	git clone https://software.sandia.gov/trilinos/repositories/publicTrilinos
 
+In some cases, the head public Trilinos code base may have build issues. This is a rare occurance, however, some aspects to Trilinos that Nalu requires, e.g., Tpetra, kokkos, STK and Muelu are in `active` development. If problems arise, one can revert back to a possible successful SHA-1 using bisect. Again, this is hopefully going to be mitigated by the string SQA efforts and SNL.
+
 Build
 
 Create new folder in publicTrilinos called build
@@ -206,26 +208,24 @@ Create new folder in publicTrilinos called build
 	cd $nalu_build_dir/packages/publicTrilinos
 	mkdir build
 
-Place into build the script do-configTrilinos.
+Place into build the script `do-configTrilinos`.
 
-do-configTrilinos will be used to run cmake to build trilinos correctly for Nalu. It can be found on the Nalu GitHub site ​here or copied form $nalu_build_dir/packages/Nalu/build, which is created in the Nalu build step documented below. For example:
+`do-configTrilinos` will be used to run cmake to build trilinos correctly for Nalu. It can be found on the Nalu GitHub site ​here or copied from `$nalu_build_dir/packages/Nalu/build`, which is created in the Nalu build step documented below. For example:
 
 Pull latest version of do-configTrilinos from Nalu's GitHub site:
 
 	curl -o $nalu_build_dir/packages/publicTrilinos/build/do-configTrilinos https://raw.githubusercontent.com/spdomin/Nalu/master/build/do-configTrilinos
 
-or if you create the Nalu directory as directed below
-
-Copy do-configTrilinos from local copy of Nalu's git repository:
+or if you create the Nalu directory as directed below, simply copy `do-configTrilinos` from local copy of Nalu's git repository:
 
 	cp $nalu_build_dir/packages/Nalu/build/do-configTrilinos $nalu_build_dir/packages/publicTrilinos/build
 
-Now edit do-configTrilinos to modify the paths so they point to $nalu_build_dir/install.
+Now edit `do-configTrilinos` to modify the paths so they point to `$nalu_build_dir/install`.
 
 	cd $nalu_build_dir/packages/publicTrilinos/build
 	chmod +x do-configTrilinos
 
-edit do-configTrilinos
+Make sure all other paths to netcfd, hdf5, etc., are correct (in addition to open-mpi)
 
 	./do-configTrilinos
 	make
