@@ -4,7 +4,7 @@ The Linux platform installation instructions follow. Compilers and MPI are expec
 
 ### Setup
 
-Prepare the TPL build process by defining some code locations, e.g., `gitHubWork/scratch_build`) and set some paths. One might choose to keep a `nalu_module_4.7.2` file.
+Prepare the TPL build process by defining some code locations, e.g., `gitHubWork/scratch_build` and set some paths. One might choose to keep a `nalu_module_4.7.2` file.
 
 	mkdir <your_base_dir>
 
@@ -14,9 +14,9 @@ Prepare the TPL build process by defining some code locations, e.g., `gitHubWork
 	mkdir $nalu_build_dir/packages
 	mkdir $nalu_build_dir/install
 	mkdir $nalu_build_dir/install/lib
-	export LD_LIBRARY_PATH=/YOUR_PATH_TO_MPI/1.6.4-gcc-4.7.2-RHEL6/lib:$LD_LIBRARY_PATH
+	export LD_LIBRARY_PATH=/YOUR_PATH_TO_MPI_LIB/1.6.4-gcc-4.7.2-RHEL6/lib:$LD_LIBRARY_PATH
 	export LD_LIBRARY_PATH=/YOUR_PATH_TO_GCC/gcc/4.7.2-RHEL6/lib64:$LD_LIBRARY_PATH
-	PATH=/sierra/sntools/SDK/mpi/openmpi/1.6.4-gcc-4.7.2-RHEL6/bin:$PATH
+	PATH=/YOUR_PATH_TO_MPI/bin:$PATH
 	PATH=$nalu_build_dir/install/bin:$PATH
 	PATH=$nalu_build_dir/install/trilinos/bin:$PATH
 	
