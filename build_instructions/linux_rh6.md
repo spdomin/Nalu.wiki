@@ -225,7 +225,7 @@ Now edit `do-configTrilinos` to modify the paths so they point to `$nalu_build_d
 	cd $nalu_build_dir/packages/publicTrilinos/build
 	chmod +x do-configTrilinos
 
-Make sure all other paths to netcfd, hdf5, etc., are correct (in addition to open-mpi).
+Make sure all other paths to netcdf, hdf5, etc., are correct (in addition to open-mpi).
 
 	./do-configTrilinos
 	make
@@ -233,7 +233,7 @@ Make sure all other paths to netcfd, hdf5, etc., are correct (in addition to ope
 	
 If after the make, one notes issues with hdf5 and netcdf references not found, add the following:
 
-	-DTPL_Netcdf_LIBRARIES:PATH="${netcdf_install_dir}/lib/libnetcfd.a;${hdf_install_dir}/lib/libhdf5_hl.a;${hdf_install_dir}/lib/libhdf5.a;${z_install_dir}/lib/libz.a"\
+	-DTPL_Netcdf_LIBRARIES:PATH="${netcdf_install_dir}/lib/libnetcdf.a;${hdf_install_dir}/lib/libhdf5_hl.a;${hdf_install_dir}/lib/libhdf5.a;${z_install_dir}/lib/libz.a"\
 	
 just below the netcdf option within the Seacas do-config sections:
 
