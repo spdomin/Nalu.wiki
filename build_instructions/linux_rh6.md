@@ -47,7 +47,7 @@ SuperLU is provided by [superlu](http://crd-legacy.lbl.gov/~xiaoye/SuperLU/)
 
 Build
 
-	cd $nalu_build_dir/packagesSuperLU_4.3
+	cd $nalu_build_dir/packages/SuperLU_4.3
 	cp MAKE_INC/make.linux make.inc
 	
 To find out what the correct platform extension PLAT is:
@@ -62,6 +62,8 @@ Edit make.inc as shown below (diffs shown from baselien).
 	CC           = mpicc
 	FORTRAN            = mpif77
 
+On some platforms, I have seen the $nalu_build_dir be mangled. In such cases, I needed to use the entire path to install/SuperLU_4.3.
+
 Now, make some new directories:
 
 	mkdir $nalu_build_dir/install/SuperLU_4.3
@@ -71,21 +73,6 @@ Now, make some new directories:
 	cd $nalu_build_dir/packages/SuperLU_4.3
 	make
 	cp SRC/*.h $nalu_build_dir/install/SuperLU_4.3/include
-
-We will use the source listed under: "Unix/Linux Source(has\n line feeds)":
-
-	cd $nalu_build_dir/packages
-	curl -o cmake-3.1.0-rc2.tar.gz http://www.cmake.org/files/v3.1/cmake-3.1.0-rc2.tar.gz
-	tar -xvf cmake-3.1.0-rc2.tar.gz
-	
-Build
-
-We assume the configure command will find the needed compilers
-
-	cd $nalu_build_dir/packages/cmake-3.1.0-rc2
-	./configure --prefix=$nalu_build_dir/install
-	gmake
-	gmake install
 
 #### libxml2, Version 2.9.2
 
@@ -126,14 +113,14 @@ Note: There must be a space before the semicolon at the end of the "using mpi" l
 
 Yaml is provided by [code.google.com](https://code.google.com/p/yaml-cpp/downloads/detail?name=yaml-cpp-0.3.0.tar.gz&can=2&q=)
 
-	cd $nalu_bild_dir/packages
-	curl -o yaml-cpp-0.3.0.tar.gz !https://yaml-cpp.googlecode.com/files/yaml-cpp-0.3.0.tar.gz
+	cd $nalu_build_dir/packages
+	curl -o yaml-cpp-0.3.0.tar.gz https://yaml-cpp.googlecode.com/files/yaml-cpp-0.3.0.tar.gz
 	tar -zxvf yaml-cpp-0.3.0.tar.gz
 	mv yaml-cpp yaml-cpp-0.3.0
 
 Build yaml-cpp
 
-	cd $nalu_bild_dir/packages/yaml-cpp-0.3.0
+	cd $nalu_build_dir/packages/yaml-cpp-0.3.0
 	mkdir build
 	cd build
 	cmake -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_CC_COMPILER=mpicc -DCMAKE_INSTALL_PREFIX=$nalu_build_dir/install ..
@@ -151,7 +138,7 @@ zlib is provided by [www.zlib.net] (http://www.zlib.net/)
 
 Build zlib
 
-	cd $nalu_build_dir/zlib-1.2.8
+	cd $nalu_build_dir/packages/zlib-1.2.8
 	CC=gcc CXX=g++ CFLAGS=-O3 CXXFLAGS=-O3 ./configure --prefix=$nalu_build_dir/install/
 	make
 	make install
@@ -181,6 +168,10 @@ Scroll down until you see "NetCDF-C 4.3.1.1 (Bugfix Release)" or similar Click o
 	cd $nalu_build_dir/packages/
 	curl -o netcdf-c-4.3.1.1.tar.gz https://codeload.github.com/Unidata/netcdf-c/tar.gz/v4.3.1.1
 	tar -zxvf netcdf-c-4.3.1.1.tar.gz
+
+Possibly, 4.3.1.1 is hard to get... If so, use the following:
+
+	curl -o netcdf-c-4.3.1-rc2.tar.gz https://codeload.github.com/Unidata/netcdf-c/tar.gz/v4.3.1-rc2
 
 Build (with parallel I/O)
 
