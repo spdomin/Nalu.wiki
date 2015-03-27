@@ -105,7 +105,8 @@ Build
 
 Note: There must be a space before the semicolon at the end of the "using mpi" line in the user-config.jam file
 
-	echo "using mpi : `which mpicxx` ;" >> ./tools/build/v2/user-config.jam ./bootstrap.sh --prefix=$nalu_build_dir/install --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception 
+	echo "using mpi : `which mpicxx` ;" >> ./tools/build/v2/user-config.jam 
+	./bootstrap.sh --prefix=$nalu_build_dir/install --with libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception 
 	./b2 -j 4 2>&1 | tee boost_build_one
 	./b2 -j 4 install 2>&1 | tee boost_build_intall
 
@@ -127,6 +128,7 @@ Build yaml-cpp
 	make
 	make install
 	
+On some linux platforms, one may need to create a new yaml-cpp directory under the `install/include/yaml-cpp` directory, e.g., `/install/include/yaml-cpp/yaml-cpp` and copy src/include files to this location. This is due to the manner in which yaml is found in the config file.
 	
 #### zlib, Version 1.2.8
 
@@ -250,7 +252,7 @@ Edit the paths at the top of the files by defining the `nalu_build_dir variable`
 	./do-configNaluNonTracked
 	make 
 
-This process will create `naluX` within the `Nalu/build` location. One may need to create a new yaml-cpp directory (and copy src/include files).
+This process will create `naluX` within the `Nalu/build` location. One may need to create a new yaml-cpp directory (and copy src/include files). You may also build a debug executable by modifying the Nalu config file to use "Debug". In this case, a `naluXd` executable is created.
 
 Other useful tools from, e.g., seacas, are under `/usr/local/packages/install/trilinos/bin`
 
