@@ -192,7 +192,17 @@ Clone the latest version of Trilinos within `/usr/local/packages`:
 	cd $nalu_build_dir/packages/
 	git clone https://software.sandia.gov/trilinos/repositories/publicTrilinos
 
-In some cases, the head public Trilinos code base may have build issues. This is a rare occurance, however, some aspects to Trilinos that Nalu requires, e.g., Tpetra, kokkos, STK and Muelu are in `active` development. If problems arise, one can revert back to a possible successful SHA-1 using bisect. Again, this is hopefully going to be mitigated by the string SQA efforts and SNL.
+In some cases, the head public Trilinos code base may have build issues. This is a rare occurance, however, some aspects to Trilinos that Nalu require, e.g., Tpetra, kokkos, STK and Muelu are in `active` development. If problems arise, one can revert back to a possible successful SHA-1 using bisect. Again, this is hopefully going to be mitigated by the strong SQA efforts at SNL.
+
+##### Nalu Releases
+
+Unfortunately, github does not allow for a "live" wiki for each of the existing branches of Nalu.wiki. As such, instructions for the particular releases have been embedded within this head wiki file.
+
+###### Release v1.0.0-release
+
+For the formal v1.0.0-release, checkout the following Trilinos Version:
+
+	commit ec5187c445878bc386b8a783d5cd43a95400ea56
 
 Build
 
