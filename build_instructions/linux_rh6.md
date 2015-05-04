@@ -200,9 +200,11 @@ Unfortunately, github does not allow for a "live" wiki for each of the existing 
 
 ###### Release v1.0.0-release
 
-For the formal v1.0.0-release, checkout the following Trilinos Version:
+For the formal Nalu v1.0.0-release, checkout the following Trilinos Version:
 
-	commit ec5187c445878bc386b8a783d5cd43a95400ea56
+        git checkout trilinos-release-12-0-branch	
+
+This version is the expected Trilinos code base for the v1.0.0-release Nalu code base.
 
 Build
 
