@@ -128,8 +128,6 @@ Build yaml-cpp
 	make
 	make install
 	
-On some linux platforms, one may need to create a new yaml-cpp directory under the `install/include/yaml-cpp` directory, e.g., `/install/include/yaml-cpp/yaml-cpp` and copy src/include files to this location. This is due to the manner in which yaml is found in the config file.
-	
 #### zlib, Version 1.2.8
 
 zlib is provided by [www.zlib.net] (http://www.zlib.net/)
