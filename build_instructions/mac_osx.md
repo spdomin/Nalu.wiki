@@ -166,11 +166,11 @@ Create new folder in Trilinos called build,
 	cd /usr/local/packages/publicTrilinos
 	mkdir build
 	
-Place into `/build` the [do-configTrilinos](https://github.com/spdomin/Nalu/blob/master/build/do-configTrilinos) file located under the Nalu/build github repository.
+Place into `/build` the [do-configTrilinos_release](https://github.com/spdomin/Nalu/blob/master/build/do-configTrilinos_release) file located under the Nalu/build github repository. Note that a debug version is also there if required.
 
-	cp /myPathToNalu.git/build/do-configTrilinos ./
+	cp /myPathToNalu.git/build/do-configTrilinos_release ./
 	
-Now edit the do-configTrilinos to modify the defined paths as follows:
+Now edit the do-configTrilinos_release to modify the defined paths as follows:
 
 	mpi_base_dir=/usr/local/Cellar/open-mpi/1.8.3
 	nalu_build_dir=/usr/local/packages
@@ -180,7 +180,7 @@ Next, note that some packages, i.e., boost and superLu were provided by HomeBrew
 Build
 
 	cd /usr/local/packages/publicTrilinos/build
-	./do-configTrilinos
+	./do-configTrilinos_release
 	make 
 	make install
 
@@ -193,11 +193,11 @@ No doubt, you already have cloned Nalu. If not, execute the following command in
 	git clone https://github.com/spdomin/Nalu.git
 	
 In `Nalu/build`, you will find the [CMakeLists.txt](https://github.com/spdomin/Nalu/blob/master/CMakeLists.txt) and
-[do-configNalu](https://github.com/spdomin/Nalu/blob/master/build/do-configNalu).
+[do-configNalu_release](https://github.com/spdomin/Nalu/blob/master/build/do-configNalu_release).
 
-Copy the do-configNalu to a new, non-tracked file,
+Again, note that there is a debug version as well. Copy the do-configNalu_release to a new, non-tracked file,
 
-	cp do-configNalu do-configNaluNonTracked
+	cp do-configNalu_release do-configNaluNonTracked
 	
 Edit the paths at the top of the files by defining the `nalu_build_dir variable` as:
 	
@@ -208,7 +208,8 @@ within `Nalu/build`, execute the following commands
 	./do-configNaluNonTracked
 	make 
 
-This process will create `naluX` within the `Nalu/build` location.
+This process will create `naluX` within the `Nalu/build` location. Setting the DEBUG CMake option will create
+a naluXd executable.
 
 Other useful tools from, e.g., seacas, are under `/usr/local/packages/install/trilinos/bin`
 
