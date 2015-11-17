@@ -183,14 +183,14 @@ Build (with parallel I/O)
 
 #### Trilinos, head
 
-Trilinos is provided by the [Trilinos](http://www.trilinos.org) project.
+Trilinos is managed by the [Trilinos](http://www.trilinos.org) project and can be found on github.
 
-Clone the latest version of Trilinos within `/usr/local/packages`:
+Clone the latest version of Trilinos within `/packages`:
 
 	cd $nalu_build_dir/packages/
-	git clone https://software.sandia.gov/trilinos/repositories/publicTrilinos
+	git clone https://github.com/trilinos/Trilinos.git
 
-In some cases, the head public Trilinos code base may have build issues. This is a rare occurance, however, some aspects to Trilinos that Nalu require, e.g., Tpetra, kokkos, STK and Muelu are in `active` development. If problems arise, one can revert back to a possible successful SHA-1 using bisect. Again, this is hopefully going to be mitigated by the strong SQA efforts at SNL.
+In some cases, the master Trilinos code base may have build issues. This is a rare occurance, however, some aspects to Trilinos that Nalu require, e.g., Tpetra, kokkos, STK and Muelu are in `active` development. If problems arise, one can revert back to a possible successful SHA-1 using bisect. Again, this is hopefully going to be mitigated by the strong SQA efforts at SNL.
 
 ##### Nalu Releases
 
