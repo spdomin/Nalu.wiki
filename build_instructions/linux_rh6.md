@@ -185,7 +185,7 @@ Build (with parallel I/O)
 
 Trilinos is managed by the [Trilinos](http://www.trilinos.org) project and can be found on github.
 
-Clone the latest version of Trilinos within `/packages`:
+Clone the latest version of Trilinos within `$nalu_build_dir/packages`:
 
 	cd $nalu_build_dir/packages/
 	git clone https://github.com/trilinos/Trilinos.git
@@ -204,11 +204,11 @@ For the formal Nalu v1.0.0-release, checkout the following Trilinos Version:
 
 This version is the expected Trilinos code base for the v1.0.0-release Nalu code base.
 
-Build
+##### Build
 
-Create new folder in publicTrilinos called build
+Create new folder in Trilinos called build
 
-	cd $nalu_build_dir/packages/publicTrilinos
+	cd $nalu_build_dir/packages/Trilinos
 	mkdir build
 
 Place into build the script one of the `do-configTrilinos_*` files.
@@ -218,16 +218,16 @@ one for `release` and the other `debug`. The files can be found on the Nalu GitH
 
 Pull latest version of do-configTrilinos_* from Nalu's GitHub site:
 
-	curl -o $nalu_build_dir/packages/publicTrilinos/build/do-configTrilinos_release https://raw.githubusercontent.com/spdomin/Nalu/master/build/do-configTrilinos_release
+	curl -o $nalu_build_dir/packages/Trilinos/build/do-configTrilinos_release https://raw.githubusercontent.com/spdomin/Nalu/master/build/do-configTrilinos_release
 
 or if you create the Nalu directory as directed below, simply copy one of the `do-configTrilinos_*` files from local 
 copy of Nalu's git repository:
 
-	cp $nalu_build_dir/packages/Nalu/build/do-configTrilinos_release $nalu_build_dir/packages/publicTrilinos/build
+	cp $nalu_build_dir/packages/Nalu/build/do-configTrilinos_release $nalu_build_dir/packages/Trilinos/build
 
 Now edit `do-configTrilinos_release` to modify the paths so they point to `$nalu_build_dir/install`.
 
-	cd $nalu_build_dir/packages/publicTrilinos/build
+	cd $nalu_build_dir/packages/Trilinos/build
 	chmod +x do-configTrilinos_release
 
 Make sure all other paths to netcdf, hdf5, etc., are correct (in addition to open-mpi).

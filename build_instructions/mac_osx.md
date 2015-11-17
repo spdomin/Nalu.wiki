@@ -137,7 +137,7 @@ Trilinos is managed by the [Trilinos](http://www.trilinos.org) project and can b
 
 Clone the latest version of Trilinos within `/packages`:
 
-	cd $nalu_build_dir/packages/
+	cd /usr/local/packages/
 	git clone https://github.com/trilinos/Trilinos.git
 
 In some cases, the master Trilinos code base may have build issues. This is a rare occurance, however, some aspects to Trilinos that Nalu require, e.g., Tpetra, kokkos, STK and Muelu are in `active` development. If problems arise, one can revert back to a possible successful SHA-1 using bisect. Again, this is hopefully going to be mitigated by the strong SQA efforts at SNL.
@@ -150,26 +150,30 @@ Unfortunately, github does not allow for a "live" wiki for each of the existing 
 
 For the formal v1.0.0-release, checkout the following Trilinos Version:
 
-	commit ec5187c445878bc386b8a783d5cd43a95400ea56
-	
-##### Nalu Releases
+        git checkout trilinos-release-12-0-branch		
 
-Unfortunately, github does not allow for a "live" wiki for each possible branch of Nalu.wiki. As such, instructions for the particular releases have been embedded within the head wiki files.
+This version is the expected Trilinos code base for the v1.0.0-release Nalu code base.
 
-###### Release v1.0.0-release
-
-For the formal v1.0.0-release, checkout the following Trilinos Version:
-
-	commit ec5187c445878bc386b8a783d5cd43a95400ea56
+##### Build
 
 Create new folder in Trilinos called build,
 	
-	cd /usr/local/packages/publicTrilinos
+	cd /usr/local/packages/Trilinos
 	mkdir build
 	
-Place into `/build` the [do-configTrilinos_release](https://github.com/spdomin/Nalu/blob/master/build/do-configTrilinos_release) file located under the Nalu/build github repository. Note that a debug version is also there if required.
+Place into build the script one of the `do-configTrilinos_*` files.
 
-	cp /myPathToNalu.git/build/do-configTrilinos_release ./
+`do-configTrilinos_*` will be used to run cmake to build trilinos correctly for Nalu. Note that there are two files:
+one for `release` and the other `debug`. The files can be found on the Nalu GitHub site ​here or copied from `$nalu_build_dir/packages/Nalu/build`, which is created in the Nalu build step documented below. For example:
+
+Pull latest version of do-configTrilinos_* from Nalu's GitHub site:
+
+	curl -o $nalu_build_dir/packages/Trilinos/build/do-configTrilinos_release https://raw.githubusercontent.com/spdomin/Nalu/master/build/do-configTrilinos_release
+
+or if you create the Nalu directory as directed below, simply copy one of the `do-configTrilinos_*` files from local 
+copy of Nalu's git repository:
+
+	cp $nalu_build_dir/packages/Nalu/build/do-configTrilinos_release $nalu_build_dir/packages/Trilinos/build
 	
 Now edit the do-configTrilinos_release to modify the defined paths as follows:
 
@@ -180,7 +184,7 @@ Next, note that some packages, i.e., boost and superLu were provided by HomeBrew
 
 Build
 
-	cd /usr/local/packages/publicTrilinos/build
+	cd /usr/local/packages/Trilinos/build
 	./do-configTrilinos_release
 	make 
 	make install
