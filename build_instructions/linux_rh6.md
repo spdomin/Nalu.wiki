@@ -82,14 +82,12 @@ libxml2 is found [here](​http://www.xmlsoft.org/sources/)
 	curl -o libxml2-2.9.2.tar.gz http://www.xmlsoft.org/sources/libxml2-2.9.2.tar.gz
 	tar -xvf libxml2-2.9.2.tar.gz
 
-Build
+Build (note that python is not required and, hence, the -without-python otion to config)
 
 	cd $nalu_build_dir/packages/libxml2-2.9.2
-	CC=mpicc CXX=mpicxx ./configure --prefix=$nalu_build_dir/install
+	CC=mpicc CXX=mpicxx ./configure -without-python --prefix=$nalu_build_dir/install
 	make
 	make -k install
-
-Note: The -k is used as the python install will fail if the python library is write protected. The python install is not needed. Simply make sure that the library has been created.
 
 #### boost, Version 1.55.0
 
