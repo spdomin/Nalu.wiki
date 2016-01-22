@@ -171,6 +171,17 @@ Possibly, 4.3.1.1 is hard to get... If so, use the following:
 
 	curl -o netcdf-c-4.3.1-rc2.tar.gz https://codeload.github.com/Unidata/netcdf-c/tar.gz/v4.3.1-rc2
 
+Complex Models
+
+In netcdf/include/netcdf.h, the following defines need to be changed to support complex models.
+
+    #define NC_MAX_DIMS     65536    /* max dimensions per file */
+    #define NC_MAX_VARS     524288   /* max variables per file */
+    
+For a definiton of Complex Models, please note the following page:
+
+[complexModels](https://github.com/gsjaardema/seacas/blob/master/NetCDF-Mapping.md)
+
 Build (with parallel I/O)
 
 	cd $nalu_build_dir/packages/netcdf-c-4.3.1.1
