@@ -171,7 +171,7 @@ Possibly, 4.3.1.1 is hard to get... If so, use the following:
 
 	curl -o netcdf-c-4.3.1-rc2.tar.gz https://codeload.github.com/Unidata/netcdf-c/tar.gz/v4.3.1-rc2
 
-Complex Models
+#### Complex Models (expert usage only)
 
 In netcdf/include/netcdf.h, the following defines need to be changed to support complex models.
 
@@ -181,6 +181,8 @@ In netcdf/include/netcdf.h, the following defines need to be changed to support 
 For a definiton of Complex Models, please note the following page:
 
 [complexModels](https://github.com/gsjaardema/seacas/blob/master/NetCDF-Mapping.md)
+
+Care should be taken with these settings as sometimes the above setting can exceed platform resources and, therefore, casue fails in the installation test suite.
 
 Build (with parallel I/O)
 
