@@ -104,7 +104,7 @@ Build
 Note: There must be a space before the semicolon at the end of the "using mpi" line in the user-config.jam file
 
 	echo "using mpi : `which mpicxx` ;" >> ./tools/build/v2/user-config.jam 
-	./bootstrap.sh --prefix=$nalu_build_dir/install --with libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception 
+	./bootstrap.sh --prefix=$nalu_build_dir/install --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception 
 	./b2 -j 4 2>&1 | tee boost_build_one
 	./b2 -j 4 install 2>&1 | tee boost_build_intall
 
