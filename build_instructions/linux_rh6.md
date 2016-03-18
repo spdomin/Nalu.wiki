@@ -122,7 +122,7 @@ Build yaml-cpp
 	cd $nalu_build_dir/packages/yaml-cpp-0.3.0
 	mkdir build
 	cd build
-	cmake -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_CC_COMPILER=mpicc -DCMAKE_INSTALL_PREFIX=$nalu_build_dir/install
+	cmake -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_CC_COMPILER=mpicc -DCMAKE_INSTALL_PREFIX=$nalu_build_dir/install ..
 	make
 	make install
 	
