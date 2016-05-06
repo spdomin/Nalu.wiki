@@ -156,10 +156,48 @@ Build (parallel enabled)
 	make
 	make install
 	make check
-	
-#### netcdf, Version 4.3.1
+		
+#### Full Parallel-Enabled Nalu using netCDF (V. 4.3.3.1) and Parallel netCDF (V. 1.6.1)
+In order to support all aspects of Nalu's parallel models, this combination of
+products is required. 
 
-netcdf is provided on [github](https://github.com/Unidata/netcdf-c/releases)
+##### Parallel netCDF, Version 1.6.1
+
+Parallel netCDF is provided on the [Argon Trac Page](https://trac.mcs.anl.gov/projects/parallel-netcdf/wiki/Download).
+
+	cd $nalu_build_dir/packages/
+ 	tar -zxvf parallel-netcdf-1.6.1.tar.gz
+ 	
+Configure, build and install:
+	
+ 	cd parallel-netcdf-1.6.1
+    ./configure --prefix=$nalu_install_dir CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I$nalu_install_dir/include -O3" LDFLAGS=-L$nalu_install_dir/lib --disable-fortran
+	make
+	make install
+	
+Note that I have created an install directory that might look like: $nalu_build_dir/install
+
+##### netCDF Version 4.3.3.1
+netCDF is provided on [github](https://github.com/Unidata/netcdf-c/releases)
+
+	cd $nalu_build_dir/packages/
+	curl -o netcdf-c-4.3.3.1.tar.gz https://codeload.github.com/Unidata/netcdf-c/tar.gz/v4.3.3.1
+	tar -zxvf netcdf-c-4.3.3.1.tar.gz
+
+Configure, build and install
+
+    cd netcdf-c-4.3.3.1
+	./configure --prefix=$nalu_install_dir CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I$nalu_install_dir/include -O3" LDFLAGS=-L$nalu_install_dir/lib --enable-pnetcdf --enable-parallel-tests --enable-netcdf-4 --disable-shared --disable-fsync --disable-cdmremote --disable-dap --disable-doxygen --disable-v2
+	make -j 4 
+	make install
+	make check
+	
+Note that when using Parallel netCDF, the proper install directories must be added to the Trilinos configuration file.
+
+#### Partial Parallel-Enabled Nalu using netCDF, Version 4.3.1
+If Parallel netCDF is omitted, follow the instructions below. On some platforms, however, autodecompostion may fail.
+
+netCDF is provided on [github](https://github.com/Unidata/netcdf-c/releases)
 
 Scroll down until you see "NetCDF-C 4.3.1.1 (Bugfix Release)" or similar Click on the "Source (tar.gz)" button to download and then move the tar file to:
 
@@ -171,7 +209,7 @@ Possibly, 4.3.1.1 is hard to get... If so, use the following:
 
 	curl -o netcdf-c-4.3.1-rc2.tar.gz https://codeload.github.com/Unidata/netcdf-c/tar.gz/v4.3.1-rc2
 
-#### Complex Models (expert usage only)
+##### Complex Models (expert usage only)
 
 In netcdf/include/netcdf.h, the following defines need to be changed to support complex models.
 
