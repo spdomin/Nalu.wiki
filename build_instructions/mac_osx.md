@@ -25,13 +25,17 @@ Now you can install homebrew; "brew doctor" will be the first line comamnd requi
 	brew install libxml2
 
 
-#### boost
+#### boost, 1.60.0_2
 	brew install boost
+
+#### SuperLu, 4.3
 	brew tap homebrew/science
 	brew search superlu	
-	brew install superlu 
+	brew install superlu43
 	
-Once done with the boost install, make sure everybody can read the files:
+The latest version of SuperLu provided by homebrew is not compatible with head Trilinos due to Trilinos' usage of some deprecated methods
+
+Once done with the HB install, make sure everybody can read the files:
 
 	sudo chmod -R u+rwX,go+rX,go-w /usr/local/Cellar
 
@@ -111,7 +115,45 @@ Build
 	make install
 	make check
 
-#### netcdf 4.3.1
+#### Full Parallel-Enabled Nalu using netCDF (V. 4.3.3.1) and Parallel netCDF (V. 1.6.1)
+In order to support all aspects of Nalu's parallel models, this combination of
+products is required. 
+
+##### Parallel netCDF, Version 1.6.1
+
+Parallel netCDF is provided on the [Argon Trac Page](https://trac.mcs.anl.gov/projects/parallel-netcdf/wiki/Download).
+
+	cd $nalu_build_dir/packages/
+ 	tar -zxvf parallel-netcdf-1.6.1.tar.gz
+ 	
+Configure, build and install:
+	
+ 	cd parallel-netcdf-1.6.1
+    ./configure --prefix=$/usr/local/packages/install CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I/usr/local/packages/install/include -O3" LDFLAGS=-L/usr/local/packages/install/lib --disable-fortran
+	make
+	make install
+	
+Note that I have created an install directory that might look like: $nalu_build_dir/install
+
+##### netCDF Version 4.3.3.1
+netCDF is provided on [github](https://github.com/Unidata/netcdf-c/releases)
+
+	cd $nalu_build_dir/packages/
+	curl -o netcdf-c-4.3.3.1.tar.gz https://codeload.github.com/Unidata/netcdf-c/tar.gz/v4.3.3.1
+	tar -zxvf netcdf-c-4.3.3.1.tar.gz
+
+Configure, build and install
+
+    cd netcdf-c-4.3.3.1
+	./configure --prefix=$nalu_install_dir CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I/usr/local/packages/install/include -O3" LDFLAGS=-L/usr/local/packages/install/lib --enable-pnetcdf --enable-parallel-tests --enable-netcdf-4 --disable-shared --disable-fsync --disable-cdmremote --disable-dap --disable-doxygen --disable-v2
+	make -j 4 
+	make install
+	make check
+	
+Note that when using Parallel netCDF, the proper install directories must be added to the Trilinos configuration file.
+
+#### Partial Parallel-Enabled Nalu using netCDF, Version 4.3.1
+If Parallel netCDF is omitted, follow the instructions below. On some platforms, however, autodecompostion may fail.
 
 netcdf is provided on [github](https://github.com/Unidata/netcdf-c/releases)
  
