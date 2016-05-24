@@ -129,7 +129,7 @@ Parallel netCDF is provided on the [Argon Trac Page](https://trac.mcs.anl.gov/pr
 Configure, build and install:
 	
  	cd parallel-netcdf-1.6.1
-    ./configure --prefix=$/usr/local/packages/install CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I/usr/local/packages/install/include -O3" LDFLAGS=-L/usr/local/packages/install/lib --disable-fortran
+    ./configure --prefix=/usr/local/packages/install CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I/usr/local/packages/install/include -O3" LDFLAGS=-L/usr/local/packages/install/lib --disable-fortran
 	make
 	make install
 	
