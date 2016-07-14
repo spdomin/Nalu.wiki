@@ -230,7 +230,7 @@ Build (with parallel I/O)
 	make install
 	make check
 
-#### Trilinos, head
+#### Trilinos
 
 Trilinos is managed by the [Trilinos](http://www.trilinos.org) project and can be found on github.
 
@@ -251,7 +251,11 @@ For the formal Nalu v1.0.0-release, checkout the following Trilinos Version:
 
         git checkout trilinos-release-12-0-branch	
 
-This version is the expected Trilinos code base for the v1.0.0-release Nalu code base.
+This version is the expected Trilinos code base for the v1.0.0-release Nalu code base. Now proceed to the build section.
+
+###### Head Code Base
+
+Proceed to the build section without checking out the Trilinos 12-0-branch.
 
 ##### Build
 
@@ -301,6 +305,20 @@ No doubt, you already have cloned Nalu. If not, execute the following command in
 
 	git clone https://github.com/spdomin/Nalu.git
 	
+##### Nalu Releases
+One may either build the released Nalu version, v1.0.0-release, or the head code base.
+
+###### Release v1.0.0-release
+For the formal Nalu v1.0.0-release, you should have already cloned Trilinos and built the 12.0 release version of Trilinos. To obtain the consistent Nalu version, after the clone, checkout the Nalu release,
+
+	git checkout v1.0.0-release
+
+Now proceed to the build section below.
+
+###### Head Code Base
+Proceed to the build section without checking out the Nalu v1.0.0-release code repository.
+
+##### Build
 In `Nalu/build`, you will find the [CMakeLists.txt](https://github.com/spdomin/Nalu/blob/master/CMakeLists.txt) and
 [do-configNalu](https://github.com/spdomin/Nalu/blob/master/build/do-configNalu).
 
@@ -322,3 +340,6 @@ Other useful tools from, e.g., seacas, are under `/usr/local/packages/install/tr
 After the `naluX` executable is created, please proceed with regression testing to ensure a proper build.
 
 Instructions for the regression testing can be found under the [NaluRtest](https://github.com/spdomin/NaluRtest) directory.
+
+Please take care to ensure that the NaluRtest branch is consistent with the Trilinos and Nalu version desired. One may also need to checkout the v1.0.0-release code base.
+
